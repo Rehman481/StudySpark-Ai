@@ -106,25 +106,6 @@ export const FlashcardCard: React.FC<FlashcardCardProps> = ({
                   {flashcard.front}
                 </p>
               </div>
-
-              {/* Footer */}
-              <div className="border-t border-white/5 px-6 py-4">
-                <button
-                  onClick={handleFlip}
-                  disabled={isAnimating}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/20 bg-cyan-500/5 py-2.5 text-sm font-medium text-cyan-300 transition-all duration-300 hover:border-cyan-400/40 hover:bg-cyan-500/10 active:scale-[0.98] disabled:pointer-events-none"
-                >
-                  <RotateCcw
-                    className={`h-4 w-4 ${
-                      isAnimating
-                        ? 'animate-spin'
-                        : ''
-                    }`}
-                  />
-
-                  Show Answer
-                </button>
-              </div>
             </div>
           )}
 
@@ -179,31 +160,12 @@ export const FlashcardCard: React.FC<FlashcardCardProps> = ({
                   {flashcard.back}
                 </p>
               </div>
-
-              {/* Footer */}
-              <div className="border-t border-white/5 px-6 py-4">
-                <button
-                  onClick={handleFlip}
-                  disabled={isAnimating}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-violet-400/20 bg-violet-500/5 py-2.5 text-sm font-medium text-violet-300 transition-all duration-300 hover:border-violet-400/40 hover:bg-violet-500/10 active:scale-[0.98] disabled:pointer-events-none"
-                >
-                  <RotateCcw
-                    className={`h-4 w-4 ${
-                      isAnimating
-                        ? 'animate-spin'
-                        : ''
-                    }`}
-                  />
-
-                  Show Question
-                </button>
-              </div>
             </div>
           )}
         </div>
       </div>
 
-      {/* Bottom Toggle Button */}
+      {/* Toggle Button */}
       <div className="mt-4 flex justify-center">
         <Button
           variant="secondary"
@@ -214,15 +176,11 @@ export const FlashcardCard: React.FC<FlashcardCardProps> = ({
         >
           <RotateCcw
             className={`h-4 w-4 transition-transform duration-500 ${
-              isAnimating
-                ? 'rotate-180'
-                : ''
+              isAnimating ? 'rotate-180' : ''
             }`}
           />
 
-          {isFlipped
-            ? 'Show Question'
-            : 'Show Answer'}
+          {isFlipped ? 'Show Question' : 'Show Answer'}
         </Button>
       </div>
     </div>
