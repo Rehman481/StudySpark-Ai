@@ -3,8 +3,7 @@
 
 An AI-powered flashcard generator that creates personalized study materials using Groq's Mixtral-8x7B model. Generate flashcards on any topic in seconds, with automatic local storage and full accessibility support.
 
-**Live Demo:** https://ai-flashcard-generator.vercel.app
-
+**Live Demo:** https://study-spark-ai-cyan.vercel.app
 ## 📋 Table of Contents
 
 - [Project Brief](#-project-brief)
