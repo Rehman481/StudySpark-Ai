@@ -8,7 +8,7 @@ import {
   Calendar,
   Zap,
   Award,
-  ChevronRight,
+ 
 } from 'lucide-react';
 import { StatCard } from '@/components/dashboard/StatCard';
 import { ProgressChart } from '@/components/dashboard/ProgressChart';
