@@ -112,15 +112,15 @@ const DeckDetails: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-6 sm:py-8">
         <div className="animate-pulse space-y-6">
-          <div className="h-8 w-48 rounded bg-slate-200 dark:bg-slate-800"></div>
+          <div className="h-8 w-40 rounded-lg bg-slate-200 dark:bg-slate-800 sm:w-48"></div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-48 rounded-xl bg-slate-200 dark:bg-slate-800"
+                className="h-44 rounded-xl bg-slate-200 dark:bg-slate-800 sm:h-48"
               ></div>
             ))}
           </div>
@@ -132,46 +132,53 @@ const DeckDetails: React.FC = () => {
   if (!deck) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <p className="text-slate-500 dark:text-slate-400">
-          Deck not found.
-        </p>
+        <div className="rounded-xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
+          <p className="text-slate-500 dark:text-slate-400">Deck not found.</p>
+          <Link
+            to="/decks"
+            className="mt-3 inline-block text-sm font-medium text-cyan-600 hover:underline dark:text-cyan-400"
+          >
+            Back to decks
+          </Link>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-6 sm:py-8">
       {/* Header */}
-      <div className="mb-8 flex flex-col items-start justify-between gap-6 sm:flex-row">
-        <div className="flex items-start gap-4">
+      <div className="mb-6 flex flex-col gap-5 sm:mb-8 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+        <div className="flex items-start gap-3 sm:gap-4">
           <button
             onClick={() => navigate('/decks')}
-            className="mt-1 rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+            aria-label="Back to decks"
+            className="mt-1 shrink-0 rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
 
-          <div>
-            <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
+          <div className="min-w-0">
+            <h1 className="break-words text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
               {deck.name}
             </h1>
 
             {deck.description && (
-              <p className="mt-1 text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300 sm:text-base">
                 {deck.description}
               </p>
             )}
 
-            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-              {deck.flashcards.length} cards · Created{' '}
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
+              {deck.flashcards.length} {deck.flashcards.length === 1 ? 'card' : 'cards'} · Created{' '}
               {new Date(deck.createdAt).toLocaleDateString()}
             </p>
           </div>
         </div>
 
-        <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
-          <Link to={`/study/${deck.id}`}>
-            <Button variant="primary">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-3">
+          <Link to={`/study/${deck.id}`} className="col-span-1">
+            <Button variant="primary" className="w-full sm:w-auto">
               <BookOpen className="mr-2 h-4 w-4" />
               Study
             </Button>
@@ -179,6 +186,7 @@ const DeckDetails: React.FC = () => {
 
           <Button
             variant="secondary"
+            className="w-full sm:w-auto"
             onClick={() => {
               setEditingCard(undefined);
               setIsModalOpen(true);
@@ -188,21 +196,49 @@ const DeckDetails: React.FC = () => {
             Add Card
           </Button>
 
-          <Button variant="danger" onClick={handleDeleteDeck}>
-            <Trash2 className="h-4 w-4" />
+          <Button
+            variant="danger"
+            onClick={handleDeleteDeck}
+            aria-label="Delete deck"
+            className="col-span-2 w-full sm:w-auto"
+          >
+            <Trash2 className="mr-2 h-4 w-4 sm:mr-0" />
+            <span className="sm:hidden">Delete Deck</span>
           </Button>
         </div>
       </div>
 
       {/* Flashcard List */}
-      <FlashcardList
-        flashcards={deck.flashcards}
-        onEdit={(card) => {
-          setEditingCard(card);
-          setIsModalOpen(true);
-        }}
-        onDelete={handleDeleteCard}
-      />
+      {deck.flashcards.length === 0 ? (
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-16 text-center dark:border-slate-700 dark:bg-slate-900/50">
+          <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
+            No flashcards yet
+          </p>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Add your first card to start studying this deck.
+          </p>
+          <Button
+            variant="secondary"
+            className="mt-4"
+            onClick={() => {
+              setEditingCard(undefined);
+              setIsModalOpen(true);
+            }}
+          >
+            <Plus className="mr-2 h-4 w-4" />
+            Add Card
+          </Button>
+        </div>
+      ) : (
+        <FlashcardList
+          flashcards={deck.flashcards}
+          onEdit={(card) => {
+            setEditingCard(card);
+            setIsModalOpen(true);
+          }}
+          onDelete={handleDeleteCard}
+        />
+      )}
 
       {/* Modal for adding/editing flashcards */}
       <Modal

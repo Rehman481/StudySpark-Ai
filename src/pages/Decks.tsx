@@ -98,15 +98,15 @@ const Decks: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-6 sm:py-8">
         <div className="animate-pulse space-y-6">
-          <div className="h-8 w-48 rounded bg-slate-200 dark:bg-slate-800"></div>
+          <div className="h-8 w-40 rounded-lg bg-slate-200 dark:bg-slate-800 sm:w-48"></div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-48 rounded-xl bg-slate-200 dark:bg-slate-800"
+                className="h-44 rounded-xl bg-slate-200 dark:bg-slate-800 sm:h-48"
               ></div>
             ))}
           </div>
@@ -116,32 +116,29 @@ const Decks: React.FC = () => {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-6 sm:py-8">
       {/* Header */}
-      <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="mb-6 flex flex-col items-stretch justify-between gap-4 sm:mb-8 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
             My Decks
           </h1>
 
-          <p className="text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300 sm:text-base">
             Manage and study your flashcard decks
           </p>
         </div>
 
-        <Link to="/create">
-          <Button variant="primary">
+        <Link to="/create" className="sm:shrink-0">
+          <Button variant="primary" className="w-full sm:w-auto">
             <Plus className="mr-2 h-4 w-4" />
             Create New Deck
           </Button>
         </Link>
       </div>
 
-      <div className="mb-8">
-        <DeckFilters
-          onSearch={handleSearch}
-          onSort={handleSort}
-        />
+      <div className="mb-6 sm:mb-8">
+        <DeckFilters onSearch={handleSearch} onSort={handleSort} />
       </div>
 
       {/* Deck List */}
@@ -153,9 +150,7 @@ const Decks: React.FC = () => {
               ? 'Get started by creating your first flashcard deck!'
               : 'Try adjusting your search or filters.'
           }
-          actionLabel={
-            decks.length === 0 ? 'Create Deck' : undefined
-          }
+          actionLabel={decks.length === 0 ? 'Create Deck' : undefined}
           onAction={
             decks.length === 0
               ? () => {
@@ -165,10 +160,7 @@ const Decks: React.FC = () => {
           }
         />
       ) : (
-        <DeckList
-          decks={filteredDecks}
-          onDelete={handleDelete}
-        />
+        <DeckList decks={filteredDecks} onDelete={handleDelete} />
       )}
     </div>
   );

@@ -7,50 +7,58 @@ interface RecentDecksProps {
   decks: Deck[];
 }
 
+type DeckColorStyle = {
+  bg: string;
+  border: string;
+  icon: string;
+  hover: string;
+  gradient: string;
+};
+
 export const RecentDecks: React.FC<RecentDecksProps> = ({ decks }) => {
-  const getDeckColor = (color?: string) => {
-    const colorMap: Record<string, { bg: string; border: string; icon: string; hover: string; gradient: string }> = {
+  const getDeckColor = (color?: string): DeckColorStyle => {
+    const colorMap: Record<string, DeckColorStyle> = {
       blue: {
         bg: 'bg-cyan-500/10',
         border: 'border-cyan-400/20',
-        icon: 'text-cyan-300',
+        icon: 'text-cyan-600 dark:text-cyan-300',
         hover: 'hover:border-cyan-400/40',
-        gradient: 'from-cyan-500 to-blue-600'
+        gradient: 'from-cyan-500 to-blue-600',
       },
       green: {
         bg: 'bg-emerald-500/10',
         border: 'border-emerald-400/20',
-        icon: 'text-emerald-300',
+        icon: 'text-emerald-600 dark:text-emerald-300',
         hover: 'hover:border-emerald-400/40',
-        gradient: 'from-emerald-500 to-cyan-600'
+        gradient: 'from-emerald-500 to-cyan-600',
       },
       purple: {
         bg: 'bg-violet-500/10',
         border: 'border-violet-400/20',
-        icon: 'text-violet-300',
+        icon: 'text-violet-600 dark:text-violet-300',
         hover: 'hover:border-violet-400/40',
-        gradient: 'from-violet-500 to-fuchsia-600'
+        gradient: 'from-violet-500 to-fuchsia-600',
       },
       orange: {
         bg: 'bg-orange-500/10',
         border: 'border-orange-400/20',
-        icon: 'text-orange-300',
+        icon: 'text-orange-600 dark:text-orange-300',
         hover: 'hover:border-orange-400/40',
-        gradient: 'from-orange-500 to-amber-600'
+        gradient: 'from-orange-500 to-amber-600',
       },
       teal: {
         bg: 'bg-teal-500/10',
         border: 'border-teal-400/20',
-        icon: 'text-teal-300',
+        icon: 'text-teal-600 dark:text-teal-300',
         hover: 'hover:border-teal-400/40',
-        gradient: 'from-teal-500 to-cyan-600'
+        gradient: 'from-teal-500 to-cyan-600',
       },
       red: {
         bg: 'bg-red-500/10',
         border: 'border-red-400/20',
-        icon: 'text-red-300',
+        icon: 'text-red-600 dark:text-red-300',
         hover: 'hover:border-red-400/40',
-        gradient: 'from-red-500 to-pink-600'
+        gradient: 'from-red-500 to-pink-600',
       },
     };
     return colorMap[color || 'blue'] || colorMap.blue;
@@ -58,27 +66,29 @@ export const RecentDecks: React.FC<RecentDecksProps> = ({ decks }) => {
 
   if (decks.length === 0) {
     return (
-      <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 p-8 shadow-neon backdrop-blur-xl transition-all duration-500 hover:-translate-y-1">
+      <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 dark:border-white/10 dark:bg-slate-900/60 dark:shadow-neon sm:p-8">
         <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br from-cyan-500/10 to-violet-500/10 blur-3xl transition-transform duration-700 group-hover:scale-150" />
 
-        <div className="relative py-12 text-center">
+        <div className="relative py-8 text-center sm:py-12">
           <div className="relative mb-6 inline-block">
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-cyan-400/25 bg-gradient-to-br from-cyan-500/10 to-violet-500/10 shadow-[0_0_20px_rgba(59,130,246,0.2)]">
-              <BookOpen className="h-10 w-10 text-cyan-300" />
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-cyan-400/25 bg-gradient-to-br from-cyan-500/10 to-violet-500/10 shadow-[0_0_20px_rgba(59,130,246,0.15)] sm:h-20 sm:w-20">
+              <BookOpen className="h-8 w-8 text-cyan-600 dark:text-cyan-300 sm:h-10 sm:w-10" />
             </div>
-            <div className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-r from-yellow-400 to-orange-400 shadow-lg animate-pulse">
+            <div className="absolute -right-1 -top-1 flex h-6 w-6 animate-pulse items-center justify-center rounded-full bg-gradient-to-r from-yellow-400 to-orange-400 shadow-lg">
               <Sparkles className="h-3.5 w-3.5 text-white" />
             </div>
           </div>
 
-          <h3 className="mb-2 text-2xl font-bold text-white">No Decks Yet</h3>
-          <p className="mx-auto mb-6 max-w-sm text-slate-300">
+          <h3 className="mb-2 text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">
+            No Decks Yet
+          </h3>
+          <p className="mx-auto mb-6 max-w-sm text-sm text-slate-600 dark:text-slate-300 sm:text-base">
             Start your learning journey by creating your first flashcard deck!
           </p>
 
           <Link
             to="/create"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 px-6 py-3 text-white shadow-glow transition-all duration-300 hover:scale-105"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 px-5 py-2.5 text-sm text-white shadow-glow transition-all duration-300 hover:scale-105 sm:px-6 sm:py-3 sm:text-base"
           >
             <span>Create Your First Deck</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -89,18 +99,20 @@ export const RecentDecks: React.FC<RecentDecksProps> = ({ decks }) => {
   }
 
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 p-6 shadow-neon backdrop-blur-xl transition-all duration-500 hover:-translate-y-1">
+    <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 dark:border-white/10 dark:bg-slate-900/60 dark:shadow-neon sm:p-6">
       <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br from-cyan-500/10 to-violet-500/10 blur-3xl transition-transform duration-700 group-hover:scale-150" />
 
       <div className="relative">
-        <div className="mb-6 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl border border-cyan-400/20 bg-cyan-500/10 p-2.5">
-              <Clock className="h-5 w-5 text-cyan-300" />
+        <div className="mb-5 flex items-center justify-between gap-3 sm:mb-6">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="shrink-0 rounded-xl border border-cyan-400/20 bg-cyan-500/10 p-2 sm:p-2.5">
+              <Clock className="h-4 w-4 text-cyan-600 dark:text-cyan-300 sm:h-5 sm:w-5" />
             </div>
-            <div>
-              <h3 className="text-lg font-semibold text-white">Recent Decks</h3>
-              <p className="text-xs text-slate-400">
+            <div className="min-w-0">
+              <h3 className="truncate text-base font-semibold text-slate-900 dark:text-white sm:text-lg">
+                Recent Decks
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 {decks.length} deck{decks.length > 1 ? 's' : ''} available
               </p>
             </div>
@@ -108,9 +120,9 @@ export const RecentDecks: React.FC<RecentDecksProps> = ({ decks }) => {
 
           <Link
             to="/decks"
-            className="group/link flex items-center gap-1 text-sm font-medium text-cyan-300 transition-all duration-300 hover:gap-2"
+            className="group/link flex shrink-0 items-center gap-1 text-sm font-medium text-cyan-600 transition-all duration-300 hover:gap-2 dark:text-cyan-300"
           >
-            View All
+            <span className="hidden sm:inline">View All</span>
             <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-1" />
           </Link>
         </div>
@@ -120,19 +132,19 @@ export const RecentDecks: React.FC<RecentDecksProps> = ({ decks }) => {
             const cardCount = deck.flashcards?.length || 0;
             const colors = getDeckColor(deck.color);
             const createdDate = new Date(deck.createdAt);
-            const isNew = (Date.now() - createdDate.getTime()) < 7 * 24 * 60 * 60 * 1000;
+            const isNew = Date.now() - createdDate.getTime() < 7 * 24 * 60 * 60 * 1000;
 
             return (
               <Link
                 key={deck.id}
                 to={`/decks/${deck.id}`}
-                className={`group/item block rounded-xl border p-4 transition-all duration-300 ${colors.bg} ${colors.border} ${colors.hover} animate-fadeIn hover:scale-[1.01] hover:shadow-[0_0_18px_rgba(96,165,250,0.08)]`}
+                className={`group/item block animate-fadeIn rounded-xl border p-3 transition-all duration-300 sm:p-4 ${colors.bg} ${colors.border} ${colors.hover} hover:scale-[1.01] hover:shadow-[0_0_18px_rgba(96,165,250,0.08)]`}
                 style={{ animationDelay: `${index * 50}ms` }}
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex min-w-0 flex-1 items-center gap-4">
-                    <div className="relative flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-slate-950/50 shadow-md transition-all duration-300 group-hover/item:scale-110">
-                      <BookOpen className={`h-5 w-5 ${colors.icon}`} />
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+                    <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white shadow-md transition-all duration-300 group-hover/item:scale-110 dark:border-white/10 dark:bg-slate-950/50 sm:h-12 sm:w-12">
+                      <BookOpen className={`h-4 w-4 sm:h-5 sm:w-5 ${colors.icon}`} />
                       {isNew && (
                         <div className="absolute -right-1 -top-1">
                           <span className="relative flex h-3 w-3">
@@ -145,26 +157,28 @@ export const RecentDecks: React.FC<RecentDecksProps> = ({ decks }) => {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <p className="truncate font-semibold text-white transition-colors duration-300 group-hover/item:text-cyan-200">
+                        <p className="truncate text-sm font-semibold text-slate-900 transition-colors duration-300 group-hover/item:text-cyan-600 dark:text-white dark:group-hover/item:text-cyan-200 sm:text-base">
                           {deck.name}
                         </p>
                         {isNew && (
-                          <span className="rounded-full bg-green-500/15 px-2 py-0.5 text-[10px] font-medium text-green-300 animate-pulse">
+                          <span className="hidden shrink-0 animate-pulse rounded-full bg-green-500/15 px-2 py-0.5 text-[10px] font-medium text-green-700 dark:text-green-300 sm:inline-block">
                             New
                           </span>
                         )}
                       </div>
 
                       {deck.description && (
-                        <p className="mt-0.5 truncate text-sm text-slate-300">{deck.description}</p>
+                        <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-300 sm:text-sm">
+                          {deck.description}
+                        </p>
                       )}
 
-                      <div className="mt-1.5 flex items-center gap-4 text-xs text-slate-400">
+                      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400 sm:gap-x-4 sm:text-xs">
                         <span className="flex items-center gap-1">
                           <BookOpen className="h-3.5 w-3.5" />
                           {cardCount} card{cardCount !== 1 ? 's' : ''}
                         </span>
-                        <span className="flex items-center gap-1">
+                        <span className="hidden items-center gap-1 sm:flex">
                           <Calendar className="h-3.5 w-3.5" />
                           {createdDate.toLocaleDateString('en-US', {
                             month: 'short',
@@ -173,7 +187,7 @@ export const RecentDecks: React.FC<RecentDecksProps> = ({ decks }) => {
                           })}
                         </span>
                         {cardCount > 0 && (
-                          <span className="flex items-center gap-1 text-emerald-300">
+                          <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-300">
                             <TrendingUp className="h-3.5 w-3.5" />
                             {Math.round(cardCount / 10)}% complete
                           </span>
@@ -182,7 +196,7 @@ export const RecentDecks: React.FC<RecentDecksProps> = ({ decks }) => {
                     </div>
                   </div>
 
-                  <ChevronRight className="ml-2 h-5 w-5 flex-shrink-0 text-slate-400 transition-all duration-300 group-hover/item:translate-x-1 group-hover/item:text-cyan-300" />
+                  <ChevronRight className="ml-1 h-5 w-5 flex-shrink-0 text-slate-400 transition-all duration-300 group-hover/item:translate-x-1 group-hover/item:text-cyan-600 dark:text-slate-400 dark:group-hover/item:text-cyan-300" />
                 </div>
               </Link>
             );

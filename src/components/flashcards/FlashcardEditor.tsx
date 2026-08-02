@@ -46,7 +46,7 @@ export const FlashcardEditor: React.FC<FlashcardEditorProps> = ({
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-secondary-700 mb-1">
+        <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
           Front
         </label>
         <textarea
@@ -55,16 +55,20 @@ export const FlashcardEditor: React.FC<FlashcardEditorProps> = ({
             setFront(e.target.value);
             if (errors.front) setErrors({ ...errors, front: undefined });
           }}
-          className="w-full px-4 py-2 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all duration-200 resize-none h-24"
+          className={`h-24 w-full resize-none rounded-lg border px-3.5 py-2 text-sm text-slate-900 outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-transparent focus:ring-2 dark:text-white dark:placeholder:text-slate-500 sm:px-4 sm:text-base ${
+            errors.front
+              ? 'border-red-400 bg-red-50/50 focus:ring-red-500 dark:border-red-500/50 dark:bg-red-500/5'
+              : 'border-slate-300 bg-white focus:ring-cyan-500 dark:border-slate-700 dark:bg-slate-800/50'
+          }`}
           placeholder="Enter the front of the flashcard..."
         />
         {errors.front && (
-          <p className="text-sm text-red-600 mt-1">{errors.front}</p>
+          <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.front}</p>
         )}
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-secondary-700 mb-1">
+        <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
           Back
         </label>
         <textarea
@@ -73,20 +77,24 @@ export const FlashcardEditor: React.FC<FlashcardEditorProps> = ({
             setBack(e.target.value);
             if (errors.back) setErrors({ ...errors, back: undefined });
           }}
-          className="w-full px-4 py-2 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all duration-200 resize-none h-24"
+          className={`h-24 w-full resize-none rounded-lg border px-3.5 py-2 text-sm text-slate-900 outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-transparent focus:ring-2 dark:text-white dark:placeholder:text-slate-500 sm:px-4 sm:text-base ${
+            errors.back
+              ? 'border-red-400 bg-red-50/50 focus:ring-red-500 dark:border-red-500/50 dark:bg-red-500/5'
+              : 'border-slate-300 bg-white focus:ring-cyan-500 dark:border-slate-700 dark:bg-slate-800/50'
+          }`}
           placeholder="Enter the back of the flashcard..."
         />
         {errors.back && (
-          <p className="text-sm text-red-600 mt-1">{errors.back}</p>
+          <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.back}</p>
         )}
       </div>
 
-      <div className="flex items-center gap-3">
-        <Button type="submit" variant="primary">
-          {flashcard ? 'Update' : 'Add'} Flashcard
-        </Button>
-        <Button type="button" variant="secondary" onClick={onCancel}>
+      <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center">
+        <Button type="button" variant="secondary" onClick={onCancel} className="w-full sm:w-auto">
           Cancel
+        </Button>
+        <Button type="submit" variant="primary" className="w-full sm:w-auto">
+          {flashcard ? 'Update' : 'Add'} Flashcard
         </Button>
       </div>
     </form>

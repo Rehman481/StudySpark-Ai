@@ -55,9 +55,9 @@ const StudyMode: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-6 sm:py-8">
         <div className="animate-pulse space-y-6">
-          <div className="h-8 w-48 rounded bg-slate-200 dark:bg-slate-800"></div>
+          <div className="h-8 w-40 rounded-lg bg-slate-200 dark:bg-slate-800 sm:w-48"></div>
 
           <div className="h-64 rounded-xl bg-slate-200 dark:bg-slate-800"></div>
         </div>
@@ -68,40 +68,42 @@ const StudyMode: React.FC = () => {
   if (!deck) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <p className="text-slate-500 dark:text-slate-400">
-          Deck not found.
-        </p>
+        <div className="rounded-xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
+          <p className="text-slate-500 dark:text-slate-400">Deck not found.</p>
+        </div>
       </div>
     );
   }
 
   if (deck.flashcards.length === 0) {
     return (
-      <div className="container mx-auto px-4 py-8 text-center">
-        <h2 className="mb-4 text-2xl font-bold text-slate-900 dark:text-white">
-          No Cards to Study
-        </h2>
+      <div className="container mx-auto px-4 py-10 text-center sm:py-16">
+        <div className="mx-auto max-w-md rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-10 dark:border-slate-700 dark:bg-slate-900/50 sm:px-8">
+          <h2 className="mb-2 text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">
+            No Cards to Study
+          </h2>
 
-        <p className="mb-6 text-slate-600 dark:text-slate-300">
-          This deck doesn't have any flashcards yet.
-        </p>
+          <p className="mb-6 text-sm text-slate-600 dark:text-slate-300 sm:text-base">
+            This deck doesn't have any flashcards yet.
+          </p>
 
-        <button
-          onClick={() => navigate(`/decks/${deck.id}`)}
-          className="text-primary-600 transition-colors hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
-        >
-          Add some cards
-        </button>
+          <button
+            onClick={() => navigate(`/decks/${deck.id}`)}
+            className="text-sm font-medium text-primary-600 transition-colors hover:text-primary-700 hover:underline dark:text-primary-400 dark:hover:text-primary-300 sm:text-base"
+          >
+            Add some cards
+          </button>
+        </div>
       </div>
     );
   }
 
   if (isComplete) {
     return (
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-6 sm:py-8">
         <button
           onClick={() => navigate(`/decks/${deck.id}`)}
-          className="mb-8 flex items-center gap-2 text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+          className="mb-6 flex items-center gap-2 text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white sm:mb-8 sm:text-base"
         >
           <ArrowLeft className="h-5 w-5" />
           Back to Deck
@@ -119,10 +121,10 @@ const StudyMode: React.FC = () => {
   }
 
   return (
-    <div className="container mx-auto max-w-4xl px-4 py-8">
+    <div className="container mx-auto max-w-4xl px-4 py-6 sm:py-8">
       <button
         onClick={() => navigate(`/decks/${deck.id}`)}
-        className="mb-8 flex items-center gap-2 text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+        className="mb-6 flex items-center gap-2 text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white sm:mb-8 sm:text-base"
       >
         <ArrowLeft className="h-5 w-5" />
         Back to Deck

@@ -1,8 +1,9 @@
 import { useState, useCallback, useEffect } from 'react';
 import { Flashcard } from '@/types/flashcard';
 import { StudyStats } from '@/types/study';
+import { recordCardReview } from '@/utils/studyTracker';
 
-export function useStudySession(flashcards: Flashcard[]) {
+export function useStudySession(flashcards: Flashcard[], deckId?: string) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [knownCards, setKnownCards] = useState<Set<string>>(new Set());
   const [unknownCards, setUnknownCards] = useState<Set<string>>(new Set());
@@ -26,6 +27,11 @@ export function useStudySession(flashcards: Flashcard[]) {
 
   const handleKnow = useCallback(() => {
     if (!currentCard) return;
+
+    if (deckId) {
+      recordCardReview(deckId);
+    }
+
     setKnownCards((prev) => new Set(prev).add(currentCard.id));
     setUnknownCards((prev) => {
       const newSet = new Set(prev);
@@ -38,10 +44,15 @@ export function useStudySession(flashcards: Flashcard[]) {
     } else {
       setCurrentIndex((prev) => prev + 1);
     }
-  }, [currentCard, currentIndex, totalCards]);
+  }, [currentCard, currentIndex, totalCards, deckId]);
 
   const handleDontKnow = useCallback(() => {
     if (!currentCard) return;
+
+    if (deckId) {
+      recordCardReview(deckId);
+    }
+
     setUnknownCards((prev) => new Set(prev).add(currentCard.id));
     setKnownCards((prev) => {
       const newSet = new Set(prev);
@@ -54,7 +65,7 @@ export function useStudySession(flashcards: Flashcard[]) {
     } else {
       setCurrentIndex((prev) => prev + 1);
     }
-  }, [currentCard, currentIndex, totalCards]);
+  }, [currentCard, currentIndex, totalCards, deckId]);
 
   const handleNext = useCallback(() => {
     if (currentIndex < totalCards - 1) {
